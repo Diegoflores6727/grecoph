@@ -1,0 +1,31 @@
+<!-- residentes.html -->
+{% extends 'grecoph_app/base.html' %}
+
+{% block content %}
+    <h1 class="text-2xl font-bold mb-4">Lista de Residentes</h1>
+
+    <table class="table-auto w-full border-collapse">
+        <thead>
+            <tr>
+                <th class="border px-4 py-2">Nombre</th>
+                <th class="border px-4 py-2">Email</th>
+                <th class="border px-4 py-2">Parqueadero Asignado</th>
+                <th class="border px-4 py-2">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for residente in residentes %}
+                <tr>
+                    <td class="border px-4 py-2">{{ residente.nombre }}</td>
+                    <td class="border px-4 py-2">{{ residente.email }}</td>
+                    <td class="border px-4 py-2">{{ residente.parqueadero_asignado }}</td>
+                    <td class="border px-4 py-2">
+                        <a href="#" class="text-blue-500">Ver</a> |
+                        <a href="#" class="text-yellow-500">Editar</a> |
+                        <a href="#" class="text-red-500">Eliminar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

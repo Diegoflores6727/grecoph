@@ -1,0 +1,19 @@
+<!-- editar_residente.html -->
+{% extends 'grecoph_app/base.html' %}
+
+{% block content %}
+    <h1 class="text-2xl font-bold mb-4">Editar Residente</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" value="{{ residente.nombre }}" class="border px-4 py-2 mb-2"><br>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ residente.email }}" class="border px-4 py-2 mb-2"><br>
+        
+        <label for="parqueadero_asignado">Parqueadero Asignado:</label>
+        <input type="text" id="parqueadero_asignado" name="parqueadero_asignado" value="{{ residente.parqueadero_asignado }}" class="border px-4 py-2 mb-2"><br>
+        
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2">Guardar Cambios</button>
+    </form>
+{% endblock %}
